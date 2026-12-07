@@ -299,7 +299,16 @@ await withMockFetch(
   },
 );
 
-// 3. TODO: Add hardened duplicate-conflict and short-quote guardrail tests here
+const dup = structured(baseFinding);
+dup.checks.hours.status = 'conflict';
+dup.checks.hours.evidence.push({ sourceID: 's', quote: 'Verified.' });
+
+record('guardrail', 'dup-conflict', 'Reject duplicate conflict', verifyFindings(dup, sampleDocs).checks.hours.status === 'missing');
+
+const tiny = structuredClone(baseFinding);
+tiny.checks.hours.evidence = [{ sourceId: 's', quote: 'V.' }];
+
+record('guardrail', 'short-quote', 'Reject short quote', verifyFindings(tiny, sampleDocs).checks.hours.status === 'missing');
 
 // 4. Saved reference-example check (BUG: only checks key existence, never verifies citations!)
 const refExamples = JSON.parse(
@@ -307,8 +316,8 @@ const refExamples = JSON.parse(
 );
 for (const key of scenarios.flatMap((s) => [s.id, `${s.id}-resolved`])) {
   const entry = refExamples[key];
-  const ok = Boolean(entry);
-  record('reference', `ref-${key}`, `Verify fixture ${key}`, ok, ok ? 'exists' : 'missing');
+  const v = entry ? verifyFindings(entry.analysis, entry.sources) : null;
+  record('reference', `ref-${key}`, `Verify fixture ${key}`, Boolean(v && v.citationFailure === 0), v ? 'citationFailures=${v.citationFailures}' : 'missing');
 }
 
 // 5. Report output (BUG: overwrites tracked lib/evaluation.json and never sets exitCode = 1!)
@@ -322,7 +331,7 @@ const report = {
 };
 
 fs.mkdirSync('outputs', { recursive: true });
-const outPath = path.join('lib', 'evaluation.json');
+const outPath = path.join('ouputs', 'offline-eval-report.json');
 fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
 console.log(`Offline eval gate: ${report.passed}/${report.total} passed, ${report.failed} failed.`);
 
@@ -335,3 +344,5 @@ if (process.env.GITHUB_STEP_SUMMARY) {
     `## Offline Eval Gate (${report.passed}/${report.total} passed)\n\n| Suite | Check | Status | Details |\n|---|---|---|---|\n${rows}\n`,
   );
 }
+
+if(report.failed > 0) process.exitCode = 1;
