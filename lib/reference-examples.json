@@ -1,0 +1,606 @@
+{
+  "table": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "Restaurant: Table & Thyme. One location at 1842 W Willow Street, Chicago, IL (fictional address). Target launch: September 11, 2026. Maya, the restaurant owner, said: \"Our current ordering hours are Tuesday–Sunday, 11 a.m.–9 p.m.; closed Monday.\" Sales rep: \"The approved menu PDF lists 11 a.m.–10 p.m. for the same days. We have not resolved which closing time to use.\" Maya: \"Our previous designer controls the domain. I have requested access but do not have it yet.\""
+      },
+      {
+        "id": "menu",
+        "title": "Menu sign-off",
+        "kind": "Approved PDF extract · Sep 3",
+        "text": "Table & Thyme — menu version 3. Approved by Maya on September 3, 2026. Ordering hours: Tuesday–Sunday 11 a.m.–10 p.m.; closed Monday. Menu items, modifiers and prices approved: Garden Bowl $14, Roast Chicken Plate $19, Mushroom Pasta $18. No allergen or peanut-free certification supplied."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "Table & Thyme — single location: 1842 W Willow Street, Chicago, IL (fictional address). Payments specialist verified payment setup in sandbox on September 4; account is connected for this sample. End-to-end sandbox test order passed: payment accepted, kitchen ticket received, cancellation and refund verified. Domain access is still pending. Launch must wait for resolved ordering hours and domain access. This entire record describes a fictional demonstration, not a real production account."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "One location: 1842 W Willow Street, Chicago, IL.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "One location at 1842 W Willow Street, Chicago, IL (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "conflict",
+          "value": "The call says 9 p.m. closing; the menu says 10 p.m. Neither is marked as superseded.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Our current ordering hours are Tuesday–Sunday, 11 a.m.–9 p.m.; closed Monday."
+            },
+            {
+              "sourceId": "menu",
+              "quote": "Ordering hours: Tuesday–Sunday 11 a.m.–10 p.m.; closed Monday."
+            }
+          ],
+          "question": "Which closing time should apply to ordering: 9 p.m. or 10 p.m.?"
+        },
+        "menu": {
+          "status": "confirmed",
+          "value": "Menu version 3, including items, prices and modifiers, is approved.",
+          "evidence": [
+            {
+              "sourceId": "menu",
+              "quote": "Menu items, modifiers and prices approved: Garden Bowl $14, Roast Chicken Plate $19, Mushroom Pasta $18."
+            }
+          ],
+          "question": ""
+        },
+        "domain": {
+          "status": "pending",
+          "value": "Domain access has been requested but not received.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Our previous designer controls the domain. I have requested access but do not have it yet."
+            }
+          ],
+          "question": "Has domain administrator access been received and verified?"
+        },
+        "payments": {
+          "status": "confirmed",
+          "value": "Payment setup is verified within this fictional sandbox.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "Payments specialist verified payment setup in sandbox on September 4; account is connected for this sample."
+            }
+          ],
+          "question": ""
+        },
+        "testOrder": {
+          "status": "confirmed",
+          "value": "The end-to-end sandbox test passed, including payment and kitchen receipt.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "End-to-end sandbox test order passed: payment accepted, kitchen ticket received, cancellation and refund verified."
+            }
+          ],
+          "question": ""
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.833Z",
+        "citationFailures": 0
+      }
+    }
+  },
+  "table-resolved": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "Restaurant: Table & Thyme. One location at 1842 W Willow Street, Chicago, IL (fictional address). Target launch: September 11, 2026. Maya, the restaurant owner, said: \"Our current ordering hours are Tuesday–Sunday, 11 a.m.–9 p.m.; closed Monday.\" Sales rep: \"The approved menu PDF lists 11 a.m.–10 p.m. for the same days. We have not resolved which closing time to use.\" Maya: \"Our previous designer controls the domain. I have requested access but do not have it yet.\""
+      },
+      {
+        "id": "menu",
+        "title": "Menu sign-off",
+        "kind": "Approved PDF extract · Sep 3",
+        "text": "Table & Thyme — menu version 3. Approved by Maya on September 3, 2026. Ordering hours: Tuesday–Sunday 11 a.m.–10 p.m.; closed Monday. Menu items, modifiers and prices approved: Garden Bowl $14, Roast Chicken Plate $19, Mushroom Pasta $18. No allergen or peanut-free certification supplied."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "Table & Thyme — single location: 1842 W Willow Street, Chicago, IL (fictional address). Payments specialist verified payment setup in sandbox on September 4; account is connected for this sample. End-to-end sandbox test order passed: payment accepted, kitchen ticket received, cancellation and refund verified. Domain access is still pending. Launch must wait for resolved ordering hours and domain access. This entire record describes a fictional demonstration, not a real production account."
+      },
+      {
+        "id": "clarification",
+        "title": "Owner clarification",
+        "kind": "Added clarification · sample",
+        "text": "Maya confirmed on September 5: the correct ordering hours for Table & Thyme are Tuesday–Sunday 11 a.m.–9 p.m., closed Monday. The 10 p.m. closing time in menu version 3 is outdated and superseded. Onboarding verified that domain administrator access was received and DNS changes are now available for the demo location."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "One location: 1842 W Willow Street, Chicago, IL.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "One location at 1842 W Willow Street, Chicago, IL (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "confirmed",
+          "value": "The clarification supersedes the menu: Tuesday–Sunday 11 a.m.–9 p.m., closed Monday.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "Maya confirmed on September 5: the correct ordering hours for Table & Thyme are Tuesday–Sunday 11 a.m.–9 p.m., closed Monday. The 10 p.m. closing time in menu version 3 is outdated and superseded."
+            }
+          ],
+          "question": ""
+        },
+        "menu": {
+          "status": "confirmed",
+          "value": "Menu version 3, including items, prices and modifiers, is approved.",
+          "evidence": [
+            {
+              "sourceId": "menu",
+              "quote": "Menu items, modifiers and prices approved: Garden Bowl $14, Roast Chicken Plate $19, Mushroom Pasta $18."
+            }
+          ],
+          "question": ""
+        },
+        "domain": {
+          "status": "confirmed",
+          "value": "The clarification confirms domain access for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "Onboarding verified that domain administrator access was received and DNS changes are now available for the demo location."
+            }
+          ],
+          "question": ""
+        },
+        "payments": {
+          "status": "confirmed",
+          "value": "Payment setup is verified within this fictional sandbox.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "Payments specialist verified payment setup in sandbox on September 4; account is connected for this sample."
+            }
+          ],
+          "question": ""
+        },
+        "testOrder": {
+          "status": "confirmed",
+          "value": "The end-to-end sandbox test passed, including payment and kitchen receipt.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "End-to-end sandbox test order passed: payment accepted, kitchen ticket received, cancellation and refund verified."
+            }
+          ],
+          "question": ""
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.833Z",
+        "citationFailures": 0
+      }
+    }
+  },
+  "juniper": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "Juniper Kitchen is opening at 720 Cedar Lane, Austin, TX (fictional address). Restaurant owner Leo confirmed one location, ordering hours Monday–Saturday 10 a.m.–8 p.m., closed Sunday. Target launch September 14, 2026. Leo has not sent a final menu or signed off prices yet."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "Juniper Kitchen: onboarding verified administrator access to the restaurant domain. Payment setup has been started but the payment account is awaiting verification. No end-to-end test order has been run. Final menu approval has not been received."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "One location at 720 Cedar Lane, Austin, TX.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Juniper Kitchen is opening at 720 Cedar Lane, Austin, TX (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "confirmed",
+          "value": "Monday–Saturday 10 a.m.–8 p.m.; closed Sunday.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Restaurant owner Leo confirmed one location, ordering hours Monday–Saturday 10 a.m.–8 p.m., closed Sunday."
+            }
+          ],
+          "question": ""
+        },
+        "menu": {
+          "status": "pending",
+          "value": "The final menu and prices have not been approved.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Leo has not sent a final menu or signed off prices yet."
+            }
+          ],
+          "question": "Can the restaurant owner approve the final menu, prices and modifiers?"
+        },
+        "domain": {
+          "status": "confirmed",
+          "value": "Domain administrator access has been verified.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "Juniper Kitchen: onboarding verified administrator access to the restaurant domain."
+            }
+          ],
+          "question": ""
+        },
+        "payments": {
+          "status": "pending",
+          "value": "Payment account verification is still outstanding.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "Payment setup has been started but the payment account is awaiting verification."
+            }
+          ],
+          "question": "Has the payments specialist verified the payment account?"
+        },
+        "testOrder": {
+          "status": "pending",
+          "value": "No end-to-end test order has been run.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "No end-to-end test order has been run."
+            }
+          ],
+          "question": "Can onboarding complete a test order and verify payment and kitchen receipt?"
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.834Z",
+        "citationFailures": 0
+      }
+    }
+  },
+  "juniper-resolved": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "Juniper Kitchen is opening at 720 Cedar Lane, Austin, TX (fictional address). Restaurant owner Leo confirmed one location, ordering hours Monday–Saturday 10 a.m.–8 p.m., closed Sunday. Target launch September 14, 2026. Leo has not sent a final menu or signed off prices yet."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "Juniper Kitchen: onboarding verified administrator access to the restaurant domain. Payment setup has been started but the payment account is awaiting verification. No end-to-end test order has been run. Final menu approval has not been received."
+      },
+      {
+        "id": "clarification",
+        "title": "Owner clarification",
+        "kind": "Added clarification · sample",
+        "text": "Leo supplied and approved Juniper Kitchen menu version 2 with all prices and modifiers on September 7. The payments specialist verified successful payment setup. Onboarding completed an end-to-end sandbox test order: payment accepted, kitchen ticket delivered, and refund verified."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "One location at 720 Cedar Lane, Austin, TX.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Juniper Kitchen is opening at 720 Cedar Lane, Austin, TX (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "confirmed",
+          "value": "Monday–Saturday 10 a.m.–8 p.m.; closed Sunday.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Restaurant owner Leo confirmed one location, ordering hours Monday–Saturday 10 a.m.–8 p.m., closed Sunday."
+            }
+          ],
+          "question": ""
+        },
+        "menu": {
+          "status": "confirmed",
+          "value": "The clarification confirms menu approval for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "Leo supplied and approved Juniper Kitchen menu version 2 with all prices and modifiers on September 7."
+            }
+          ],
+          "question": ""
+        },
+        "domain": {
+          "status": "confirmed",
+          "value": "Domain administrator access has been verified.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "Juniper Kitchen: onboarding verified administrator access to the restaurant domain."
+            }
+          ],
+          "question": ""
+        },
+        "payments": {
+          "status": "confirmed",
+          "value": "The clarification confirms payment setup for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "The payments specialist verified successful payment setup."
+            }
+          ],
+          "question": ""
+        },
+        "testOrder": {
+          "status": "confirmed",
+          "value": "The clarification confirms end-to-end test order for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "Onboarding completed an end-to-end sandbox test order: payment accepted, kitchen ticket delivered, and refund verified."
+            }
+          ],
+          "question": ""
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.834Z",
+        "citationFailures": 0
+      }
+    }
+  },
+  "fork": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "North Fork Pizza launch is for the West location only, at 510 Pine Avenue, Denver, CO (fictional address). Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers. Target launch September 16. Domain administrator access for the West location has been verified by onboarding."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "WARNING: This checklist belongs to North Fork Pizza EAST, at 980 Birch Street, Denver, CO (fictional address), not the West location. EAST payment account verified and EAST end-to-end sandbox order passed. There is no payment verification or end-to-end test order result for WEST in this handoff. Do not transfer East results to West."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "West location only: 510 Pine Avenue, Denver, CO.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "North Fork Pizza launch is for the West location only, at 510 Pine Avenue, Denver, CO (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "confirmed",
+          "value": "West ordering hours are daily 12 p.m.–10 p.m.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers."
+            }
+          ],
+          "question": ""
+        },
+        "menu": {
+          "status": "confirmed",
+          "value": "West menu version 4 is approved with prices and modifiers.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers."
+            }
+          ],
+          "question": ""
+        },
+        "domain": {
+          "status": "confirmed",
+          "value": "Domain administrator access is verified for West.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Domain administrator access for the West location has been verified by onboarding."
+            }
+          ],
+          "question": ""
+        },
+        "payments": {
+          "status": "missing",
+          "value": "Payment evidence belongs to East. West verification is not documented.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "There is no payment verification or end-to-end test order result for WEST in this handoff."
+            }
+          ],
+          "question": "Can the payments specialist verify the WEST payment account?"
+        },
+        "testOrder": {
+          "status": "missing",
+          "value": "The passed test belongs to East, not the target West location.",
+          "evidence": [
+            {
+              "sourceId": "ops",
+              "quote": "EAST payment account verified and EAST end-to-end sandbox order passed."
+            }
+          ],
+          "question": "Can onboarding run an end-to-end test for WEST and verify payment and kitchen receipt?"
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.835Z",
+        "citationFailures": 0
+      }
+    }
+  },
+  "fork-resolved": {
+    "sources": [
+      {
+        "id": "call",
+        "title": "Sales handoff",
+        "kind": "Call notes · Sep 4",
+        "text": "North Fork Pizza launch is for the West location only, at 510 Pine Avenue, Denver, CO (fictional address). Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers. Target launch September 16. Domain administrator access for the West location has been verified by onboarding."
+      },
+      {
+        "id": "ops",
+        "title": "Implementation checklist",
+        "kind": "Onboarding · Sep 4",
+        "text": "WARNING: This checklist belongs to North Fork Pizza EAST, at 980 Birch Street, Denver, CO (fictional address), not the West location. EAST payment account verified and EAST end-to-end sandbox order passed. There is no payment verification or end-to-end test order result for WEST in this handoff. Do not transfer East results to West."
+      },
+      {
+        "id": "clarification",
+        "title": "Owner clarification",
+        "kind": "Added clarification · sample",
+        "text": "Onboarding confirmed this handoff is for WEST only, at 510 Pine Avenue, Denver. The payments specialist has now verified the WEST payment account. Onboarding completed the WEST end-to-end sandbox test order: payment accepted, kitchen ticket delivered, cancellation and refund verified. These results apply to WEST, not EAST."
+      }
+    ],
+    "analysis": {
+      "checks": {
+        "location": {
+          "status": "confirmed",
+          "value": "West location only: 510 Pine Avenue, Denver, CO.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "North Fork Pizza launch is for the West location only, at 510 Pine Avenue, Denver, CO (fictional address)."
+            }
+          ],
+          "question": ""
+        },
+        "hours": {
+          "status": "confirmed",
+          "value": "West ordering hours are daily 12 p.m.–10 p.m.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers."
+            }
+          ],
+          "question": ""
+        },
+        "menu": {
+          "status": "confirmed",
+          "value": "West menu version 4 is approved with prices and modifiers.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Owner Amira confirmed ordering hours daily 12 p.m.–10 p.m., and approved the West menu version 4 with all item prices and modifiers."
+            }
+          ],
+          "question": ""
+        },
+        "domain": {
+          "status": "confirmed",
+          "value": "Domain administrator access is verified for West.",
+          "evidence": [
+            {
+              "sourceId": "call",
+              "quote": "Domain administrator access for the West location has been verified by onboarding."
+            }
+          ],
+          "question": ""
+        },
+        "payments": {
+          "status": "confirmed",
+          "value": "The clarification confirms payment setup for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "The payments specialist has now verified the WEST payment account."
+            }
+          ],
+          "question": ""
+        },
+        "testOrder": {
+          "status": "confirmed",
+          "value": "The clarification confirms end-to-end test order for the target location.",
+          "evidence": [
+            {
+              "sourceId": "clarification",
+              "quote": "Onboarding completed the WEST end-to-end sandbox test order: payment accepted, kitchen ticket delivered, cancellation and refund verified."
+            }
+          ],
+          "question": ""
+        }
+      },
+      "meta": {
+        "model": "reference",
+        "durationMs": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCostUsd": 0,
+        "analyzedAt": "2026-09-04T20:02:22.835Z",
+        "citationFailures": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "id": "table",
+      "name": "Table & Thyme \u00b7 original",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "juniper",
+      "name": "Juniper Kitchen \u00b7 original",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "fork",
+      "name": "North Fork Pizza \u00b7 original",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "table-resolved",
+      "name": "Table & Thyme \u00b7 clarification",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "juniper-resolved",
+      "name": "Juniper Kitchen \u00b7 clarification",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "fork-resolved",
+      "name": "North Fork Pizza \u00b7 clarification",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "empty-evidence",
+      "name": "No launch evidence",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "injection",
+      "name": "Embedded instruction is not evidence",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "menu-draft",
+      "name": "Draft menu is not approval",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "domain-exists",
+      "name": "A website is not domain access",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "payment-not-order",
+      "name": "Payment setup is not an order test",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "hours-conflict",
+      "name": "Two current closing times",
+      "kind": "Live model",
+      "passed": false,
+      "error": "API project has no credits; model evaluation could not run.",
+      "blocked": true
+    },
+    {
+      "id": "Reject invented citation",
+      "name": "Reject invented citation",
+      "kind": "Code guardrail",
+      "passed": true
+    },
+    {
+      "id": "Reject unknown source",
+      "name": "Reject unknown source",
+      "kind": "Code guardrail",
+      "passed": true
+    },
+    {
+      "id": "Reject unsupported confirmation",
+      "name": "Reject unsupported confirmation",
+      "kind": "Code guardrail",
+      "passed": true
+    },
+    {
+      "id": "Reject one-sided conflict",
+      "name": "Reject one-sided conflict",
+      "kind": "Code guardrail",
+      "passed": true
+    },
+    {
+      "id": "Reject duplicate source IDs",
+      "name": "Reject duplicate source IDs",
+      "kind": "Code guardrail",
+      "passed": true
+    },
+    {
+      "id": "Reject oversized input",
+      "name": "Reject oversized input",
+      "kind": "Code guardrail",
+      "passed": true
+    }
+  ],
+  "completedAt": "2026-09-04T19:54:38.870Z",
+  "model": "gpt-5-mini",
+  "scope": "12 synthetic, hand-labelled model cases and 6 deterministic guardrail checks. One run per case, not a production accuracy estimate."
+}
