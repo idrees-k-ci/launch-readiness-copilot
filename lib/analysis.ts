@@ -112,7 +112,7 @@ export function verifyFindings(
     const rejected =
       valid.length !== c.evidence.length ||
       (c.status !== 'missing' && valid.length === 0) ||
-      (c.status === 'conflict' new Set(valid.map((e) => e.sourceId + e.quote)).size < 2);
+      (c.status === 'conflict' && new Set(valid.map((e) => e.sourceId + e.quote)).size < 2);
     result[field.id] = rejected
       ? {
           status: 'missing',
