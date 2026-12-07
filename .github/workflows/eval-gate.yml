@@ -1,25 +1,66 @@
 name: Eval Gate CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  push: { branches: [main] } 
+  workflow_dispatch:
+    inputs:
+      run_live_eval: {type: boolean, default: false }
+
+permissions: {contents: read }
+concurrency: {group: "eval-${{ github.ref }}", cancel-in-progress: true }
 
 jobs:
-  ci:
+  static-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        with: { node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx oxlint app lib scripts
 
-      - name: Install dependencies
-        run: npm install
+  offline-eval-gate:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx oxlint app lib scripts
 
-      - name: Lint
-        run: npm run lint
+      - run: node scripts/evaluate0offline-eval-report.mjs
+      - run: test -z "$(git status --porcelain)"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: offline-eval-report, path: outputs/offline-eval-report.json, retention-days: 14 }
 
-      - name: Evaluate
-        run: npm run evaluate
+  build-check:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx oxlint app lib scripts
+
+      - run: npm run build 
+
+  live-eval-manual:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_live_eval == true
+    environment: live-eval
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx oxlint app lib scripts
+      - env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
+        run: node scripts/evaluate.mjs
