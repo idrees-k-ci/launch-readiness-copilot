@@ -104,7 +104,7 @@ export function verifyFindings(
         e &&
         typeof e.sourceId === 'string' &&
         typeof e.quote === 'string' &&
-        e.quote.trim().length > 0 &&
+        e.quote.trim().length >= 3 &&
         sources.some((s) => s.id === e.sourceId && s.text.includes(e.quote));
       if (!okay) citationFailures++;
       return okay;
@@ -112,7 +112,7 @@ export function verifyFindings(
     const rejected =
       valid.length !== c.evidence.length ||
       (c.status !== 'missing' && valid.length === 0) ||
-      (c.status === 'conflict' && valid.length < 2);
+      (c.status === 'conflict' new Set(valid.map((e) => e.sourceId + e.quote)).size < 2);
     result[field.id] = rejected
       ? {
           status: 'missing',
