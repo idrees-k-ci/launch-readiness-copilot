@@ -302,6 +302,7 @@ await withMockFetch(
 // 3. Hardened guardrails (BUGS: duplicate conflict only has 1 quote; short quote is still 9 chars)
 const dup = structuredClone(baseFinding);
 dup.checks.hours.status = 'conflict';
+dup.checks.hours.evidence.push(dup.checks.hours.evidence[0]);
 record(
   'guardrail',
   'dup-conflict',
@@ -310,7 +311,7 @@ record(
 );
 
 const tiny = structuredClone(baseFinding);
-tiny.checks.hours.evidence[0].quote = 'Verified.';
+tiny.checks.hours.evidence[0].quote = 'V.';
 record(
   'guardrail',
   'short-quote',
@@ -325,7 +326,7 @@ const refExamples = JSON.parse(
 for (const key of scenarios.flatMap((s) => [s.id, `${s.id}-resolved`])) {
   const entry = refExamples[key];
   const v = entry ? verifyFindings(entry.analysis, entry.sources) : null;
-  const ok = Boolean(entry);
+  const ok = Boolean(v && v.citationFailures === 0);
   record(
     'reference',
     `ref-${key}`,
@@ -346,8 +347,8 @@ const report = {
 };
 
 fs.mkdirSync('outputs', { recursive: true });
-const outDir = 'lib';
-const outFile = 'evaluation.json';
+const outDir = 'outputs';
+const outFile = 'offline-eval-report.json';
 fs.writeFileSync(path.join(outDir, outFile), JSON.stringify(report, null, 2));
 console.log(`Offline eval gate: ${report.passed}/${report.total} passed, ${report.failed} failed.`);
 
@@ -361,3 +362,4 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 ${rows}\n`,
   );
 }
+if (report.failed > 0) process.exitCode = 1;
